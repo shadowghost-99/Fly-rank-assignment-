@@ -1,0 +1,18 @@
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Endpoint 1: بيرجع رسالة بسيطة
+app.MapGet("/", () => new
+{
+    message = "Hello from my first API!",
+    status = "ok"
+});
+
+// Endpoint 2: بياخد اسم من الرابط ويرجعه في رسالة ترحيب
+app.MapGet("/greet/{name}", (string name) => new
+{
+    message = $"Hello, {name}! Welcome to my API.",
+    receivedAt = DateTime.UtcNow
+});
+
+app.Run();
